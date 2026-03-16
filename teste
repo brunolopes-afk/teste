@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Coordenador - Plano de Ação UEMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { uems: { blue: '#00338C', dark: '#002255' } } } }
+        }
+    </script>
+    <style>
+        .bg-polka { position: fixed; inset: 0; z-index: -1; background: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 16px 16px; opacity: 0.5; }
+        .bento-shadow { box-shadow: 0 24px 60px -10px rgba(0, 34, 85, 0.08); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeInUp 0.4s ease-out forwards; }
+        
+        .fixed-table { table-layout: fixed; width: 100%; border-collapse: collapse; }
+        .fixed-table td, .fixed-table th { overflow: hidden; text-overflow: ellipsis; word-wrap: break-word; vertical-align: top; }
+        
+        label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b; margin-bottom: 6px; display: block; letter-spacing: 0.05em; }
+        .input-uems { width: 100%; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 600; outline: none; transition: all 0.2s; }
+        .input-uems:focus { border-color: #00338C; box-shadow: 0 0 0 3px rgba(0, 51, 140, 0.1); }
+        .input-uems:disabled, .input-uems[readonly] { background-color: #f1f5f9; color: #64748b; border-color: #e2e8f0; cursor: not-allowed; opacity: 0.8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col relative">
+    <div class="bg-polka"></div>
+
+    <main class="max-w-7xl mx-auto p-6 flex-grow w-full flex flex-col">
+        
+        <!-- ECRÃ 0: LOGIN -->
+        <div id="view-login" class="flex-grow flex flex-col items-center justify-center animate-in w-full">
+            <div class="w-full relative rounded-[2rem] overflow-hidden bento-shadow flex flex-col md:flex-row items-center justify-between p-8 md:p-14 min-h-[450px]">
+                <!-- Imagem de Fundo -->
+                <img src="https://www.uems.br/anexos/imagens/conteudo/uems_imagens_2023-09-22_13-02-19.png" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/1200x400?text=UEMS'">
+                
+                <!-- Camada de Cor -->
+                <div class="absolute inset-0 bg-gradient-to-r from-uems-dark/95 via-uems-blue/90 to-transparent md:to-uems-blue/50"></div>
+                
+                <!-- Distintivo UEMS PROE -->
+                <div class="absolute top-6 left-6 md:top-10 md:left-10 z-20 flex items-center gap-2">
+                    <span class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-1.5 rounded-full text-xs font-black tracking-widest shadow-lg">UEMS • PROE</span>
+                </div>
+
+                <!-- Conteúdo Esquerda -->
+                <div class="relative z-10 text-white w-full max-w-xl mb-10 md:mb-0 mt-12 md:mt-0">
+                    <span class="text-emerald-300 font-bold tracking-widest uppercase text-[10px] md:text-xs mb-4 block drop-shadow-md">Gestão Estratégica Institucional</span>
+                    <h1 class="text-5xl md:text-6xl font-black tracking-tighter mb-6 leading-tight drop-shadow-lg">Plano de Ação<br><span class="text-blue-100">dos Cursos</span></h1>
+                    <p class="text-base md:text-lg text-slate-200 font-medium opacity-95 leading-relaxed max-w-md drop-shadow">Matriz de mitigação de fragilidades organizada por curso, unidade e código em abas anuais.</p>
+                </div>
+                
+                <!-- Caixa de Login Direita -->
+                <div class="relative z-10 bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-[2rem] shadow-2xl w-full max-w-sm">
+                    <h3 class="text-white text-lg font-black tracking-tight mb-6 text-center">Acesso ao Sistema</h3>
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <input type="password" id="login-senha" name="login-senha" class="w-full bg-white/95 border-0 focus:ring-4 focus:ring-blue-300/50 rounded-xl px-4 py-4 text-center text-xl tracking-widest font-black text-slate-800 placeholder-slate-400 shadow-inner outline-none transition-all" placeholder="Palavra-passe..." onkeyup="if(event.key === 'Enter') fazerLogin()">
+                        </div>
+                        <button onclick="fazerLogin()" class="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-white font-black rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] flex justify-center items-center gap-2">
+                            Entrar
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ECRÃ 1: FORMULÁRIO -->
+        <div id="view-formulario" class="hidden space-y-8 animate-in w-full">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-white p-4 rounded-2xl bento-shadow border border-slate-100">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button onclick="logout()" class="bg-slate-50 text-slate-500 px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 hover:bg-slate-100 transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                        Sair
+                    </button>
+                    <span class="text-xs font-black text-uems-blue bg-blue-50 px-3 py-2 rounded-lg border border-blue-100 truncate max-w-[200px] sm:max-w-xs" id="header-course-name">Curso</span>
+                </div>
+                <div class="flex gap-3 w-full sm:w-auto justify-end">
+                    <button onclick="showDashboard('coordenador')" class="flex-1 sm:flex-none bg-uems-blue text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md hover:bg-uems-dark transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        <span id="btn-painel-text" class="truncate max-w-[180px] sm:max-w-xs">O Meu Painel</span>
+                    </button>
+                </div>
+            </div>
+
+            <header class="relative min-h-[220px] rounded-[2rem] overflow-hidden flex items-end p-10 bento-shadow">
+                <img src="https://www.uems.br/anexos/imagens/conteudo/uems_imagens_2023-09-22_13-02-19.png" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/1200x400?text=UEMS+Plano+de+Ação'"/>
+                <div class="absolute inset-0 bg-gradient-to-r from-uems-dark/95 via-uems-blue/80 to-transparent"></div>
+                <div class="relative z-10 text-white max-w-2xl">
+                    <span class="text-blue-200 font-black tracking-widest uppercase text-[10px] mb-2 block">UEMS • PROE</span>
+                    <h1 class="text-5xl font-black tracking-tighter mb-2 leading-none">Plano de Ação</h1>
+                    <p class="text-lg text-blue-50 font-medium italic opacity-90">Submeta fragilidades e propostas de ações corretivas para os cursos UEMS.</p>
+                </div>
+            </header>
+
+            <section class="bg-white rounded-[2rem] bento-shadow p-8 sm:p-10 border border-slate-100">
+                <form id="form-coleta" class="space-y-8" onsubmit="event.preventDefault();">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-6 border-b border-slate-50">
+                        <div class="md:col-span-1">
+                            <label>1. Ano de Referência</label>
+                            <select id="input-ano" class="input-uems font-bold">
+                                <!-- As opções serão preenchidas dinamicamente pelo JavaScript -->
+                            </select>
+                        </div>
+                        <div class="md:col-span-3">
+                            <label>2. Curso / Unidade Acadêmica (Bloqueado)</label>
+                            <input type="hidden" id="input-curso">
+                            <input type="text" id="curso-search" class="input-uems font-bold" readonly tabindex="-1">
+                        </div>
+                    </div>
+                    <div>
+                        <label>3. Classificação da Fragilidade</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer has-[:checked]:bg-blue-50 has-[:checked]:border-uems-blue transition-all mb-0 normal-case">
+                                <input type="radio" name="tipo_fragilidade" value="Infraestrutura" class="w-4 h-4 text-uems-blue" required>
+                                <span class="text-sm font-bold text-slate-700 uppercase tracking-tight">Infraestrutura</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer has-[:checked]:bg-blue-50 has-[:checked]:border-uems-blue transition-all mb-0 normal-case">
+                                <input type="radio" name="tipo_fragilidade" value="Currículo/Pedagógico" class="w-4 h-4 text-uems-blue">
+                                <span class="text-sm font-bold text-slate-700 uppercase tracking-tight">Currículo/Pedagógico</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-fragilidade">4. Descrição da Fragilidade</label>
+                        <textarea id="input-fragilidade" rows="3" required class="input-uems" placeholder="Relate o problema..."></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="input-fonte">5. Fonte Identificadora</label>
+                            <select id="input-fonte" required class="input-uems font-semibold">
+                                <option value="">Selecione...</option>
+                                <option>Relatório Enade (INEP)</option><option>Avaliação in loco (CEE/MS)</option><option>Relatório de Autoavaliação</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="input-conceito">6. Conceito</label>
+                            <input type="text" id="input-conceito" required class="input-uems text-center font-black" placeholder="Ex: 1 a 5 ou N/A">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-acao">7. Ação Prática Proposta</label>
+                        <textarea id="input-acao" rows="3" required class="input-uems" placeholder="Quais medidas serão tomadas?"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="input-prazo">8. Prazo</label>
+                            <input type="text" id="input-prazo" required class="input-uems" placeholder="Ex: 6 meses">
+                        </div>
+                        <div>
+                            <label for="input-responsavel">9. Responsável</label>
+                            <input type="text" id="input-responsavel" required class="input-uems" placeholder="Ex: Coordenador">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-recursos">10. Recursos Necessários</label>
+                        <textarea id="input-recursos" rows="2" required class="input-uems" placeholder="Financeiros, humanos..."></textarea>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                        <button type="button" onclick="saveToCart()" class="flex-1 bg-uems-blue text-white font-bold py-4 rounded-2xl hover:bg-uems-dark shadow-xl transition-all">Guardar Fragilidade</button>
+                        <button type="button" onclick="handleReview()" class="flex-1 bg-emerald-600 text-white font-black py-4 rounded-2xl hover:bg-emerald-700 shadow-xl transition-all">Rever e Enviar</button>
+                    </div>
+                </form>
+            </section>
+            <div class="text-right"><span id="cart-count" class="bg-slate-100 text-slate-400 text-[10px] font-black px-5 py-2.5 rounded-full uppercase tracking-widest">0 itens guardados</span></div>
+        </div>
+
+        <!-- ECRÃ 2: DASHBOARD -->
+        <div id="view-dashboard" class="hidden space-y-6 animate-in w-full">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="w-full md:w-auto">
+                    <h1 id="dash-title" class="text-4xl font-black tracking-tighter text-slate-900">Gestão</h1>
+                    <p id="dash-subtitle" class="text-uems-blue font-bold text-sm"></p>
+                </div>
+                
+                <!-- Filtros Dinâmicos (Ano + Curso) -->
+                <div id="dashboard-filters" class="hidden w-full md:w-auto flex-col md:flex-row gap-3">
+                    
+                    <!-- Filtro de Ano (Visível para PROE e Coordenadores) -->
+                    <div class="w-full md:w-40 relative">
+                        <select id="filter-ano" class="input-uems py-3 w-full shadow-sm text-sm font-bold border-uems-blue/20" onchange="resetPagination(); renderTable()">
+                            <option value="">Todos os Anos</option>
+                            <!-- Povoado por JS dinamicamente -->
+                        </select>
+                    </div>
+
+                    <!-- Filtro Inteligente de Curso (Visível apenas para PROE) -->
+                    <div id="filter-curso-wrapper" class="w-full md:w-80 relative hidden">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                        <input type="text" id="filter-curso" list="cursos-datalist" placeholder="Filtrar por nome ou código..." class="input-uems pl-10 py-3 w-full shadow-sm text-sm font-bold" oninput="resetPagination(); renderTable()">
+                        <datalist id="cursos-datalist"></datalist>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 w-full md:w-auto" id="dash-actions"></div>
+            </div>
+
+            <div id="info-delay-box" class="bg-blue-50 border border-blue-100 rounded-2xl p-5 flex items-start gap-4">
+                <div class="bg-uems-blue text-white p-2 rounded-lg shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                <div>
+                    <h4 class="text-sm font-black text-uems-blue uppercase tracking-tight mb-1">Informação de Atualização</h4>
+                    <p class="text-xs text-slate-600 font-medium leading-relaxed">As alterações podem demorar alguns segundos a refletir-se no painel.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] bento-shadow border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="fixed-table text-left min-w-[1400px]">
+                        <thead class="text-[10px] uppercase font-black text-slate-400 bg-slate-50">
+                            <tr id="dash-table-head"></tr>
+                        </thead>
+                        <tbody id="dash-table-body" class="divide-y divide-slate-50"></tbody>
+                    </table>
+                </div>
+                
+                <!-- Paginação (Prevenção de Crash para > 50 itens) -->
+                <div id="pagination-container" class="p-6 bg-slate-50 border-t border-slate-100 flex flex-col items-center justify-center gap-3 hidden">
+                    <span id="pagination-count" class="text-[10px] font-black text-slate-400 uppercase tracking-widest">A mostrar X de Y registos</span>
+                    <button onclick="loadMore()" class="px-6 py-2.5 bg-white border border-slate-200 text-slate-600 font-bold rounded-xl text-xs hover:bg-slate-100 transition-all shadow-sm">
+                        Carregar mais registos...
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAIS DE AVISO E CONFIRMAÇÃO -->
+    <div id="modal-confirm" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-sm p-8 text-center border-t-8 border-red-500 animate-in">
+            <h3 class="text-2xl font-black mb-4">Confirmar?</h3>
+            <p class="text-sm text-slate-500 mb-8 font-medium">O registo será marcado como EXCLUÍDO e desaparecerá do painel.</p>
+            <div class="flex gap-3">
+                <button onclick="toggleModal('modal-confirm', false)" class="flex-1 py-3 bg-slate-50 text-slate-500 font-bold rounded-xl text-sm border">Cancelar</button>
+                <button id="btn-do-delete" class="flex-1 py-3 bg-red-600 text-white font-bold rounded-xl text-sm shadow-lg">Sim, Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-alert" class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-sm p-8 text-center bento-shadow animate-in">
+            <h3 class="text-xl font-black mb-2 text-uems-blue" id="alert-title">Aviso</h3>
+            <p class="text-sm text-slate-500 mb-8 font-medium" id="alert-msg"></p>
+            <button onclick="toggleModal('modal-alert', false)" class="w-full py-3 bg-slate-900 text-white font-bold rounded-xl text-sm uppercase">Entendido</button>
+        </div>
+    </div>
+
+    <div id="modal-resumo" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[85vh] flex flex-col bento-shadow overflow-hidden">
+            <div class="p-6 border-b flex justify-between items-center bg-slate-50">
+                <h3 class="text-xl font-black text-uems-blue uppercase tracking-tight">Itens a Enviar</h3>
+                <button onclick="toggleModal('modal-resumo', false)" class="text-[10px] font-black text-slate-400 border border-slate-200 px-3 py-1 rounded-full uppercase bg-white">Fechar</button>
+            </div>
+            <div id="cart-list" class="p-6 overflow-y-auto space-y-3 flex-1 bg-white"></div>
+            <div class="p-6 border-t bg-slate-50">
+                <button id="btn-submit-cart" onclick="submitCart()" class="w-full py-4 bg-emerald-600 text-white font-black rounded-2xl shadow-lg transition-all">Confirmar Envio Final</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-success" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-sm p-8 text-center border-t-8 border-emerald-500 animate-in">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 font-black text-2xl">✓</div>
+            <h3 class="text-2xl font-black mb-2 text-slate-900">Enviado!</h3>
+            <p id="success-msg" class="text-sm text-slate-500 mb-8 font-medium"></p>
+            <button onclick="resetApp()" class="w-full py-3 bg-emerald-600 text-white font-bold rounded-xl shadow-lg uppercase text-xs">Fechar e Voltar</button>
+        </div>
+    </div>
+
+    <div id="modal-adicionar" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-md bento-shadow p-8 text-center animate-in">
+            <h3 class="text-2xl font-black mb-2 text-uems-blue">Item Guardado!</h3>
+            <p class="text-sm text-slate-500 mb-8 font-medium">A fragilidade foi adicionada à sua lista de envio.</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="irParaResumoDireto()" class="w-full py-4 bg-emerald-600 text-white font-bold rounded-xl transition-all shadow-md">Ver Lista e Enviar</button>
+                <button onclick="toggleModal('modal-adicionar', false)" class="w-full py-4 bg-slate-100 text-slate-700 font-bold rounded-xl transition-all">Adicionar Outra</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-editar" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[90vh] overflow-y-auto bento-shadow p-8 no-scrollbar relative animate-in">
+            <h3 class="text-2xl font-black tracking-tight mb-6 text-uems-blue border-b pb-4">Editar Registo</h3>
+            <form id="form-editar" class="space-y-6">
+                <input type="hidden" id="edit-original-fragilidade"><input type="hidden" id="edit-original-ano"><input type="hidden" id="edit-original-curso">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label>3. Classificação</label><select id="edit-tipo" class="input-uems font-bold" required><option value="Infraestrutura">Infraestrutura</option><option value="Currículo/Pedagógico">Currículo/Pedagógico</option></select></div>
+                    <div><label>5. Fonte</label><select id="edit-fonte" class="input-uems font-bold" required><option>Relatório Enade (INEP)</option><option>Avaliação in loco (CEE/MS)</option><option>Relatório de Autoavaliação</option></select></div>
+                </div>
+                <div><label>4. Descrição</label><textarea id="edit-fragilidade" rows="2" class="input-uems font-medium" required></textarea></div>
+                <div><label>7. Ação</label><textarea id="edit-acao" rows="2" class="input-uems font-medium" required></textarea></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label>6. Conceito</label><input type="text" id="edit-conceito" class="input-uems font-black" required></div>
+                    <div><label>8. Prazo</label><input type="text" id="edit-prazo" class="input-uems font-bold" required></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label>9. Responsável</label><input type="text" id="edit-responsavel" class="input-uems font-bold" required></div>
+                    <div><label>10. Recursos</label><input type="text" id="edit-recursos" class="input-uems font-bold" required></div>
+                </div>
+                <div class="flex gap-3 pt-4 border-t mt-6">
+                    <button type="button" onclick="toggleModal('modal-editar', false)" class="flex-1 py-3 bg-slate-100 font-bold rounded-xl border" id="btn-cancel-edit">Cancelar</button>
+                    <button type="button" onclick="saveEdit()" class="flex-1 py-3 bg-uems-blue text-white font-bold rounded-xl shadow-lg" id="btn-save-edit">Guardar Edição</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbyZ1quKunjm0cqBrEgqhml6bRAxKLI_xnCgo1VnB2NF6VsyvGigJzamwzKi8HQydTx2kw/exec";
+        let cart = [], userCourse = null, authMode = '';
+        let dashboardData = [];
+        
+        // Variáveis de Paginação
+        let currentPage = 1;
+        const ITEMS_PER_PAGE = 25;
+
+        const COURSES = {
+            "curso45598": "45598||Agronomia - Aquidauana", "curso1617111": "1617111||Direito - Aquidauana", "curso123562": "123562||Engenharia Florestal - Aquidauana",
+            "curso17735": "17735||Zootecnia - Aquidauana", "curso1662115": "1662115||Direito - Bataguassu", "curso1613956": "1613956||Administração Pública - Campo Grande",
+            "curso1613948": "1613948||Ciências Biológicas (Bacharelado) - Campo Grande", "curso1659944": "1659944||Direito - Campo Grande",
+            "curso1686348": "1686348||Fonoaudiologia - Campo Grande", "curso150104": "150104||Geografia (Licenciatura) - Campo Grande",
+            "curso1313326": "1313326||Geografia (Bacharelado) - Campo Grande", "curso1613947": "1613947||História - Campo Grande",
+            "curso1189849": "1189849||Letras - Campo Grande", "curso150105": "150105||Letras - Português e Espanhol - Campo Grande",
+            "curso150106": "150106||Letras - Português e Inglês - Campo Grande", "curso1313341": "1313341||Medicina - Campo Grande",
+            "curso113052": "113052||Pedagogia - Campo Grande", "curso1613950": "1613950||Psicologia - Campo Grande", "curso5000476": "5000476||Turismo - Campo Grande",
+            "curso51042": "51042||Agronomia - Cassilândia", "curso1617112": "1617112||Direito - Cassilândia", "curso89024": "89024||Letras - Português e Inglês - Cassilândia",
+            "curso45701": "45701||Matemática - Cassilândia", "curso1613949": "1613949||Psicologia - Coxim", "curso68321": "68321||Ciência da Computação - Dourados",
+            "curso50933": "50933||Ciências Biológicas (Licenciatura) - Dourados", "curso1190631": "1190631||Ciências Biológicas (Bacharelado) - Dourados",
+            "curso17766": "17766||Direito - Dourados", "curso17768": "17768||Enfermagem - Dourados", "curso1117933": "1117933||Engenharia Ambiental e Sanitária - Dourados",
+            "curso105928": "105928||Física - Dourados", "curso89022": "89022||Letras - Português e Espanhol - Dourados", "curso89018": "89018||Letras - Português e Inglês - Dourados",
+            "curso68313": "68313||Matemática - Dourados", "curso113058": "113058||Pedagogia - Dourados", "curso50935": "50935||Química - Dourados",
+            "curso123565": "123565||Química Industrial - Dourados", "curso95706": "95706||Sistemas de Informação - Dourados", "curso45605": "45605||Turismo - Dourados",
+            "curso45713": "45713||Ciências Biológicas - Ivinhema", "curso1613946": "1613946||Direito - Jardim", "curso105780": "105780||Geografia - Jardim",
+            "curso89029": "89029||Letras - Português e Inglês - Jardim", "curso113047": "113047||Administração - Maracaju", "curso1587094": "1587094||Agronomia - Maracaju",
+            "curso113054": "113054||Pedagogia - Maracaju", "curso1586596": "1586596||Agronomia - Mundo Novo", "curso45715": "45715||Ciências Biológicas - Mundo Novo",
+            "curso5000475": "5000475||Gestão Ambiental - Mundo Novo", "curso68315": "68315||Direito - Naviraí", "curso1314210": "1314210||Engenharia de Alimentos - Naviraí",
+            "curso51044": "51044||Química - Naviraí", "curso1689249": "1689249||Engenharia Civil - Nova Andradina", "curso45703": "45703||Matemática - Nova Andradina",
+            "curso1585975": "1585975||Sistemas de Informação - Nova Andradina", "curso123588": "123588||Ciências Sociais (Licenciatura) - Paranaíba",
+            "curso1265863": "1265863||Ciências Sociais (Bacharelado) - Paranaíba", "curso17762": "17762||Direito - Paranaíba", "curso113056": "113056||Pedagogia - Paranaíba",
+            "curso113045": "113045||Administração - Ponta Porã", "curso95708": "95708||Ciências Contábeis - Ponta Porã", "curso68319": "68319||Ciências Econômicas - Ponta Porã"
+        };
+
+        const escapeHTML = str => (str == null ? '' : String(str)).replace(/[&<>'"]/g, match => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[match]));
+        const removeAcentos = str => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        function $(id) { return document.getElementById(id); }
+        function toggleModal(id, show) { const el = $(id); if (!el) return; if (show) { el.classList.remove('hidden'); el.classList.add('flex'); } else { el.classList.add('hidden'); el.classList.remove('flex'); } }
+        function showAlert(title, msg) { $('alert-title').innerText = title; $('alert-msg').innerText = msg; toggleModal('modal-alert', true); }
+        function showView(id) { ['view-login', 'view-formulario','view-dashboard'].forEach(v => { const el = $(v); if(el) { el.classList.add('hidden'); el.classList.remove('flex', 'block'); } }); const target = $(id); if(target) { target.classList.remove('hidden'); if(id === 'view-login') target.classList.add('flex'); else target.classList.add('block'); } }
+
+        function fazerLogin() {
+            const pwd = $('login-senha').value.trim().toLowerCase();
+            if (!pwd) return showAlert("Aviso", "Digite a palavra-passe de acesso.");
+            if (pwd === 'uems2026') {
+                authMode = 'reitoria'; userCourse = null; showDashboard('reitoria');
+            } else if (COURSES[pwd]) {
+                authMode = 'coordenador'; const [cod, name] = COURSES[pwd].split("||"); userCourse = name;
+                $('input-curso').value = COURSES[pwd]; $('curso-search').value = name; $('header-course-name').innerText = name; $('btn-painel-text').innerText = 'Registos de ' + name;
+                showView('view-formulario');
+            } else { showAlert("Acesso Negado", "Palavra-passe incorreta."); }
+            $('login-senha').value = '';
+        }
+
+        function logout() { authMode = ''; userCourse = null; cart = []; dashboardData = []; updateCartUI(); clearForm(); showView('view-login'); setTimeout(() => $('login-senha').focus(), 100); }
+        function clearForm() { $('input-fragilidade').value = ''; $('input-acao').value = ''; $('input-conceito').value = ''; $('input-prazo').value = ''; $('input-responsavel').value = ''; $('input-recursos').value = ''; $('input-fonte').selectedIndex = 0; document.querySelectorAll('input[name="tipo_fragilidade"]').forEach(r => r.checked = false); }
+
+        async function api(method, body = null) {
+            try {
+                if (method === 'GET') { const response = await fetch(`${API_URL}?t=${Date.now()}`); return await response.json(); }
+                const options = { method, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body ? JSON.stringify(body) : null };
+                const fetchPromise = fetch(`${API_URL}?t=${Date.now()}`, options);
+                // Aumento de segurança: Timeout estendido para 5 segundos para aguentar dados volumosos
+                return await Promise.race([fetchPromise.then(() => true), new Promise(resolve => setTimeout(() => resolve(true), 5000))]);
+            } catch(e) { return null; }
+        }
+
+        function saveToCart() {
+            if(!$('input-curso').value || !$('form-coleta').reportValidity()) return;
+            const campos = ['input-fragilidade', 'input-acao', 'input-conceito', 'input-prazo', 'input-responsavel', 'input-recursos'];
+            if (campos.some(id => $(id).value.trim() === '')) return showAlert("Atenção", "Preencha todos os campos.");
+            const [cod, name] = $('input-curso').value.split("||");
+            const tipo = document.querySelector('input[name="tipo_fragilidade"]:checked');
+            cart.push({ ano: $('input-ano').value, codigoCurso: cod, curso: name, tipo: tipo ? tipo.value : "N/A", fragilidade: $('input-fragilidade').value.trim(), fonte: $('input-fonte').value, conceito: $('input-conceito').value.trim(), acao: $('input-acao').value.trim(), prazo: $('input-prazo').value.trim(), responsavel: $('input-responsavel').value.trim(), recursos: $('input-recursos').value.trim() });
+            updateCartUI(); clearForm(); toggleModal('modal-adicionar', true);
+        }
+
+        function handleReview() {
+            if (cart.length === 0) return showAlert("Atenção", "A sua lista está vazia.");
+            if ($('input-fragilidade').value.trim() !== "") return showAlert("Atenção", "Guarde o rascunho preenchido primeiro.");
+            toggleModal('modal-resumo', true);
+        }
+
+        function updateCartUI() {
+            $('cart-count').innerText = `${cart.length} itens guardados`;
+            $('cart-count').className = cart.length ? "bg-uems-blue text-white text-[11px] font-black px-5 py-2.5 rounded-full uppercase" : "bg-slate-100 text-slate-400 text-[11px] font-black px-5 py-2.5 rounded-full uppercase";
+            $('cart-list').innerHTML = cart.map((i, idx) => `<div class="p-4 border rounded-xl bg-slate-50 flex justify-between items-center text-xs"><span><strong>[${escapeHTML(i.ano)}]</strong> ${escapeHTML(i.curso)} - ${escapeHTML(i.fragilidade).substring(0,35)}...</span><button onclick="cart.splice(${idx},1);updateCartUI();if(!cart.length)toggleModal('modal-resumo',false)" class="text-red-500 font-bold px-3 py-1 bg-white border rounded-lg hover:bg-red-50">Remover</button></div>`).join('');
+        }
+
+        async function submitCart() {
+            if (!cart.length) return;
+            const btn = $('btn-submit-cart'); btn.innerText = "A sincronizar..."; btn.disabled = true;
+            const result = await api('POST', cart); btn.innerText = "Confirmar Envio Final"; btn.disabled = false;
+            if(!result) return showAlert("Erro", "Não foi possível enviar a informação.");
+            $('success-msg').innerText = `${cart.length} fragilidades enviadas com sucesso.`;
+            toggleModal('modal-resumo', false); toggleModal('modal-success', true);
+        }
+
+        function populateFilterOptions() {
+            const datalist = $('cursos-datalist');
+            const selectAno = $('filter-ano');
+            
+            // Popula Lista de Cursos
+            const cursosList = Object.values(COURSES).map(c => {
+                const [cod, name] = c.split('||');
+                return `${cod} - ${name}`;
+            }).sort((a,b) => a.localeCompare(b));
+            datalist.innerHTML = cursosList.map(c => `<option value="${c}">`).join('');
+
+            // Popula Lista de Anos extraída diretamente da Base de Dados
+            const anosUnicos = [...new Set(dashboardData.map(item => item.ano))].filter(Boolean).sort((a,b) => b - a);
+            selectAno.innerHTML = '<option value="">Todos os Anos</option>' + anosUnicos.map(ano => `<option value="${ano}">${ano}</option>`).join('');
+        }
+
+        function resetPagination() {
+            currentPage = 1;
+        }
+
+        function loadMore() {
+            currentPage++;
+            renderTable(authMode);
+        }
+
+        function renderDashActions(profile) {
+            let html = `<button onclick="refreshData('${profile}')" class="flex-1 md:flex-none px-6 py-3 bg-uems-blue text-white rounded-xl font-bold text-sm shadow-md hover:bg-uems-dark transition-all">Atualizar Dados</button>`;
+            if (profile === 'coordenador') html += `<button onclick="showView('view-formulario')" class="flex-1 md:flex-none px-5 py-3 bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl font-bold text-sm hover:bg-emerald-200 transition-all">Novo Registo</button>`;
+            else if (profile === 'reitoria') html += `<button onclick="executarSimulacaoMassa()" class="flex-1 md:flex-none px-5 py-3 bg-purple-100 text-purple-700 border border-purple-200 rounded-xl font-bold text-sm hover:bg-purple-200 transition-all shadow-md">Simular 40 Registos</button>`;
+            html += `<button onclick="logout()" class="flex-1 md:flex-none px-5 py-3 bg-slate-200 text-slate-700 rounded-xl font-bold text-sm hover:bg-slate-300 transition-all border border-slate-300">Sair</button>`;
+            $('dash-actions').innerHTML = html;
+        }
+
+        async function showDashboard(profile) {
+            showView('view-dashboard');
+            $('dash-title').innerText = profile === 'reitoria' ? 'Painel PROE' : 'Gestão do Curso';
+            $('dash-subtitle').innerText = profile === 'reitoria' ? 'Visualização Geral' : userCourse;
+            $('info-delay-box').style.display = profile === 'coordenador' ? 'flex' : 'none';
+            
+            // Exibe filtros universais
+            $('dashboard-filters').classList.remove('hidden');
+            $('filter-ano').value = '';
+            resetPagination();
+
+            if(profile === 'reitoria') { 
+                $('filter-curso-wrapper').classList.remove('hidden'); 
+                $('filter-curso').value = ''; 
+            } else { 
+                $('filter-curso-wrapper').classList.add('hidden'); 
+            }
+            
+            renderDashActions(profile);
+            const head = $('dash-table-head');
+            const common = `<th class="p-4 w-[6%]">Ano</th><th class="p-4 w-[24%]">Classificação & Fragilidade</th><th class="p-4 w-[14%]">Ação Prática</th><th class="p-4 w-[10%]">Fonte & Conc.</th><th class="p-4 w-[13%]">Prazo & Resp.</th><th class="p-4 w-[15%]">Recursos</th>`;
+            head.innerHTML = profile === 'reitoria' ? `<th class="p-4 w-[18%]">Curso</th>${common}` : `${common}<th class="p-4 w-[18%] text-center">Ações</th>`;
+            
+            refreshData(profile);
+        }
+
+        async function refreshData(p) {
+            const profile = p || authMode;
+            $('dash-table-body').innerHTML = `<tr><td colspan="7" class="p-10 text-center animate-pulse italic text-slate-400">A sincronizar dados...</td></tr>`;
+            $('pagination-container').classList.add('hidden');
+
+            const data = await api('GET');
+            if(!data) return $('dash-table-body').innerHTML = `<tr><td colspan="7" class="p-10 text-center text-red-400 font-bold">Erro de ligação. Verifique a internet.</td></tr>`;
+            
+            dashboardData = data.reverse();
+            populateFilterOptions(); // Atualiza a lista de Anos com os dados que chegaram
+            resetPagination();
+            renderTable(profile);
+        }
+
+        function renderTable(p) {
+            const profile = p || authMode;
+            
+            // 1. Filtragem Inicial (Excluir removidos)
+            let filtered = dashboardData.filter(d => !(d.fragilidade || '').toString().toUpperCase().includes("EXCLUIR"));
+            
+            // 2. Filtro por Curso/Perfil
+            if (profile === 'coordenador') {
+                filtered = filtered.filter(d => d.curso === userCourse);
+            } else if (profile === 'reitoria') {
+                const term = removeAcentos($('filter-curso').value.toLowerCase().trim());
+                if (term) {
+                    filtered = filtered.filter(d => {
+                        const cursoNorm = removeAcentos((d.curso || '').toLowerCase());
+                        const codNorm = (d.codigoCurso || '').toString().toLowerCase();
+                        return cursoNorm.includes(term) || codNorm.includes(term) || `${codNorm} - ${cursoNorm}`.includes(term);
+                    });
+                }
+            }
+
+            // 3. Filtro Universal de Ano
+            const anoTerm = $('filter-ano').value;
+            if (anoTerm) {
+                filtered = filtered.filter(d => d.ano == anoTerm);
+            }
+
+            // 4. Lógica de Paginação Limitada
+            const totalFiltered = filtered.length;
+            const paginatedData = filtered.slice(0, currentPage * ITEMS_PER_PAGE);
+
+            // 5. Renderização
+            $('dash-table-body').innerHTML = paginatedData.length ? paginatedData.map(i => `
+                <tr class="hover:bg-slate-50 transition-colors text-[11px] border-b border-slate-50">
+                    ${profile === 'reitoria' ? `<td class="p-4 font-bold text-uems-blue">${escapeHTML(i.curso)}<br><span class="text-[9px] text-slate-400 font-black">COD: ${escapeHTML(i.codigoCurso)}</span></td>` : ''}
+                    <td class="p-4 font-black text-slate-400 uppercase">${escapeHTML(i.ano)}</td>
+                    <td class="p-4"><strong>${escapeHTML(i.tipo)}:</strong><br>${escapeHTML(i.fragilidade)}</td>
+                    <td class="p-4 text-slate-600 font-medium">${escapeHTML(i.acao)}</td>
+                    <td class="p-4"><strong>${escapeHTML(i.fonte)}</strong><br>Nota: ${escapeHTML(i.conceito)}</td>
+                    <td class="p-4"><strong>${escapeHTML(i.prazo)}</strong><br>${escapeHTML(i.responsavel)}</td>
+                    <td class="p-4 text-slate-500 italic">${escapeHTML(i.recursos)}</td>
+                    ${profile === 'coordenador' ? `<td class="p-4 text-center"><div class="flex gap-1 justify-center"><button onclick="openEdit('${encodeURIComponent(JSON.stringify(i))}')" class="bg-blue-50 text-blue-600 px-3 py-1.5 rounded-lg font-black hover:bg-blue-600 hover:text-white transition-all uppercase text-[9px] border border-blue-100">Editar</button><button onclick="requestDel('${encodeURIComponent(JSON.stringify(i))}')" class="bg-red-50 text-red-600 px-2 py-1.5 rounded-lg font-black hover:bg-red-600 hover:text-white transition-all text-[9px] border border-red-100">X</button></div></td>` : ''}
+                </tr>`).join('') : `<tr><td colspan="7" class="p-10 text-center text-slate-400 italic font-medium">Nenhum registo encontrado.</td></tr>`;
+
+            // 6. Controlo do Botão "Carregar Mais"
+            if (totalFiltered > currentPage * ITEMS_PER_PAGE) {
+                $('pagination-container').classList.remove('hidden');
+                $('pagination-count').innerText = `A mostrar ${paginatedData.length} de ${totalFiltered} registos`;
+            } else {
+                $('pagination-container').classList.add('hidden');
+            }
+        }
+
+        async function saveEdit() {
+            const campos = ['edit-fragilidade', 'edit-acao', 'edit-conceito', 'edit-prazo', 'edit-responsavel', 'edit-recursos'];
+            if (campos.some(id => $(id).value.trim() === '')) return showAlert("Atenção", "Preencha todos os campos.");
+            $('btn-save-edit').disabled = true; $('btn-save-edit').innerText = 'A enviar...'; $('btn-cancel-edit').disabled = true;
+            const p = { action: 'update', ano: $('edit-original-ano').value, curso: $('edit-original-curso').value, fragilidadeAntiga: $('edit-original-fragilidade').value, newData: { tipo: $('edit-tipo').value, fragilidade: $('edit-fragilidade').value.trim(), fonte: $('edit-fonte').value, conceito: $('edit-conceito').value.trim(), acao: $('edit-acao').value.trim(), prazo: $('edit-prazo').value.trim(), responsavel: $('edit-responsavel').value.trim(), recursos: $('edit-recursos').value.trim() } };
+            toggleModal('modal-editar', false);
+            $('dash-table-body').innerHTML = `<tr><td colspan="7" class="p-10 text-center animate-pulse text-blue-500 font-bold italic">A guardar...</td></tr>`;
+            $('pagination-container').classList.add('hidden');
+            await api('POST', p); setTimeout(() => refreshData(authMode), 3000);
+        }
+
+        async function executarSimulacaoMassa() {
+            $('dash-table-body').innerHTML = `<tr><td colspan="7" class="p-10 text-center animate-pulse text-purple-600 font-bold italic">A processar simulação...</td></tr>`;
+            $('pagination-container').classList.add('hidden');
+            const cursosSimulacao = Object.values(COURSES).slice(0, 20);
+            const anoSimulacao = new Date().getFullYear().toString(); 
+            let payload = [];
+            cursosSimulacao.forEach(c => {
+                const [cod, nome] = c.split("||");
+                payload.push({ ano: anoSimulacao, codigoCurso: cod, curso: nome, tipo: "Infraestrutura", fragilidade: `[SIMULAÇÃO] Fragilidade de Infra no curso de ${nome}`, fonte: "CEE/MS", conceito: "2", acao: "Investimento em equipamentos", prazo: "12 meses", responsavel: "Diretoria", recursos: "Orçamento anual" });
+                payload.push({ ano: anoSimulacao, codigoCurso: cod, curso: nome, tipo: "Currículo/Pedagógico", fragilidade: `[SIMULAÇÃO] Fragilidade Pedagógica no curso de ${nome}`, fonte: "ENADE", conceito: "3", acao: "Revisão do PPC", prazo: "6 meses", responsavel: "Colegiado", recursos: "Equipa interna" });
+            });
+            await api('POST', payload); showAlert("Sucesso", "40 registos simulados com sucesso."); setTimeout(() => refreshData('reitoria'), 2500);
+        }
+
+        function openEdit(str) {
+            const i = JSON.parse(decodeURIComponent(str));
+            $('edit-original-fragilidade').value = i.fragilidade; $('edit-original-ano').value = i.ano; $('edit-original-curso').value = i.curso;
+            $('edit-tipo').value = i.tipo; $('edit-fonte').value = i.fonte; $('edit-fragilidade').value = i.fragilidade;
+            $('edit-acao').value = i.acao; $('edit-conceito').value = i.conceito; $('edit-prazo').value = i.prazo;
+            $('edit-responsavel').value = i.responsavel; $('edit-recursos').value = i.recursos;
+            $('btn-save-edit').disabled = false; $('btn-save-edit').innerText = 'Guardar Edição'; $('btn-cancel-edit').disabled = false;
+            toggleModal('modal-editar', true);
+        }
+
+        function requestDel(str) {
+            const i = JSON.parse(decodeURIComponent(str)); toggleModal('modal-confirm', true);
+            $('btn-do-delete').onclick = async () => {
+                $('btn-do-delete').disabled = true; toggleModal('modal-confirm', false);
+                $('dash-table-body').innerHTML = `<tr><td colspan="7" class="p-10 text-center animate-pulse text-red-500 font-bold italic">A excluir...</td></tr>`;
+                $('pagination-container').classList.add('hidden');
+                await api('POST', { action: 'delete', ano: i.ano, curso: i.curso, fragilidadeAntiga: i.fragilidade });
+                setTimeout(() => refreshData(authMode), 3000);
+            };
+        }
+
+        function irParaResumoDireto() { toggleModal('modal-adicionar', false); handleReview(); }
+        function resetApp() { cart = []; updateCartUI(); clearForm(); toggleModal('modal-success', false); toggleModal('modal-resumo', false); toggleModal('modal-adicionar', false); if (authMode === 'coordenador') showView('view-formulario'); else showView('view-dashboard'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        
+        function inicializarAnos() {
+            const selectAno = $('input-ano');
+            if (!selectAno) return;
+            const anoAtual = new Date().getFullYear();
+            selectAno.innerHTML = '';
+            for (let i = anoAtual - 1; i <= anoAtual + 4; i++) {
+                const opt = document.createElement('option');
+                opt.value = i; opt.innerText = i;
+                if (i === anoAtual) opt.selected = true;
+                selectAno.appendChild(opt);
+            }
+        }
+
+        window.onload = () => { 
+            inicializarAnos();
+            setTimeout(() => $('login-senha').focus(), 300); 
+        };
+    </script>
+</body>
+</html>
